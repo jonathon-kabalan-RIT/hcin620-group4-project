@@ -103,6 +103,7 @@ h3 {
 
 p {
     max-width: 65ch;
+    color: var(--ink-muted);
 }
 
 p b {
@@ -159,31 +160,38 @@ a:hover {
 
 @media (min-width: 56rem) {
     .site-layout {
+        /* space on EACH side of the divider line */
+        --divider-space: 2rem;
         display: grid;
-        grid-template-columns: 14rem minmax(0, 41rem);
-        column-gap: 3rem;
+        grid-template-columns: max-content 1px minmax(0, 41rem);
+        column-gap: var(--divider-space);
+        justify-content: center;
         align-items: start;
-        /* needed so the divider line can be positioned inside it */
-        position: relative;
         min-height: 100vh;
     }
 
-    /* vertical divider, runs the full height of the page */
+    /* the divider: its own 1px column between the sidebar and the content */
     .site-layout::before {
         content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        /* layout padding + sidebar width + half the column gap */
-        left: calc(2rem + 14rem + 1.5rem);
-        width: 1px;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: stretch;
+        /* cancels the layout's top/bottom padding so the line reaches both edges */
+        margin-block: -2rem;
         background: var(--rule);
     }
 
     .site-header {
+        grid-column: 1;
+        grid-row: 1;
         position: sticky;
         top: 2rem;
         gap: 3rem;
+    }
+
+    .site-main {
+        grid-column: 3;
+        grid-row: 1;
     }
 
     .page-title {
