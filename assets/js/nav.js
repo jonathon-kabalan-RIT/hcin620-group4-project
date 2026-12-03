@@ -19,3 +19,10 @@ document.addEventListener('keydown', (event) => {
         toggle.focus();
     }
 });
+
+// Clicking anywhere outside the header closes the menu
+document.addEventListener('click', (event) => {
+    if (!header.contains(event.target)) {
+        setMenu(false);
+    }
+});

@@ -50,6 +50,8 @@ body {
 }
 
 .site-header {
+    position: relative;
+    /* the dropdown menu is positioned against this */
     width: 100%;
     /* flexbox: site name and Menu button on one row, nav list below */
     display: flex;
@@ -135,44 +137,43 @@ a:hover {
     font-size: 1.25rem;
 }
 
+/* Name of the page you are on. Small screens only, because the sidebar
+   already shows it on wide screens. */
+.current-page {
+    flex-basis: 100%;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--ink);
+}
+
 .site-nav {
     flex-basis: 100%;
 }
 
 .nav-list {
     list-style: none;
-    /* flexbox */
-    display: flex;
-    flex-direction: column;
 }
 
+/* Small screens: plain rows with a line between them */
 .nav-list a {
     display: block;
-    padding: 0.75rem 0 0.75rem 1rem;
-    border-left: 3px solid var(--rule);
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--rule);
     color: var(--ink-muted);
     text-decoration: none;
 }
 
+.nav-list li:last-child a {
+    border-bottom: none;
+}
+
 .nav-list a:hover {
     color: var(--ink);
-    border-left-color: var(--ink-muted);
 }
 
 .nav-list a[aria-current="page"] {
     color: var(--ink);
-    font-weight: 600;
-    border-left-color: var(--ink);
-}
-
-/* An invisible bold copy of each label. It reserves the bold width, so the
-   nav is the same size no matter which page is current. */
-.nav-list a::after {
-    content: attr(data-label);
-    display: block;
-    height: 0;
-    overflow: hidden;
-    visibility: hidden;
     font-weight: 600;
 }
 
@@ -182,12 +183,9 @@ a:hover {
     /* hidden unless JavaScript is running, see .js rules below */
     display: none;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
     min-height: 2.75rem;
-    /* left and right differ on purpose: it makes the space we SEE look equal
-       (the letter M has a little space built in, the arrow sticks out a little) */
-    padding-block: 0.5rem;
-    padding-inline: 1.375rem 1.5625rem;
+    padding: 0.5rem 1.5rem;
     border: 1px solid var(--ink-muted);
     border-radius: 999px;
     background: transparent;
@@ -196,10 +194,18 @@ a:hover {
     font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-toggle:hover {
     background: var(--rule);
+}
+
+/* open: the button fills in */
+.nav-toggle[aria-expanded="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
 }
 
 /* Capital letters have no descenders, so text looks a touch too high inside a
@@ -217,32 +223,46 @@ a:hover {
     }
 }
 
-/* little arrow: points down when closed, up when open */
-.nav-toggle::after {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-0.15rem) rotate(45deg);
-}
-
-.nav-toggle[aria-expanded="true"]::after {
-    transform: translateY(0.15rem) rotate(-135deg);
-}
-
-/* With JavaScript: show the button, and hide the list until it is opened.
-   Without JavaScript the list simply stays visible. */
+/* With JavaScript: show the button, and turn the list into a dropdown panel
+   that floats over the page (so opening it never pushes the page around).
+   Without JavaScript the list simply stays visible as normal rows. */
 .js .nav-toggle {
     display: inline-flex;
 }
 
 .js .site-nav {
-    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 0.25rem 1.25rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(32, 31, 31, 0.12);
+    /* closed: invisible, slid up a little, and not focusable */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    /* visibility waits until the fade finishes before hiding */
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .js .site-header.is-open .site-nav {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .js .site-nav,
+    .js .site-header.is-open .site-nav,
+    .nav-toggle {
+        transition: none;
+    }
 }
 
 /* WIDE SCREENS: sidebar on the left, content on the right */
@@ -288,22 +308,53 @@ a:hover {
         grid-row: 1;
     }
 
-    /* the sidebar is always open, so no Menu button */
+    /* the sidebar is always open: no Menu button, no page name above it */
     .nav-toggle,
-    .js .nav-toggle {
+    .js .nav-toggle,
+    .current-page {
         display: none;
     }
 
-    .site-nav {
-        flex-basis: auto;
-    }
-
+    /* undo the dropdown panel: the nav is just part of the sidebar */
+    .site-nav,
     .js .site-nav {
-        display: block;
+        position: static;
+        flex-basis: auto;
+        padding: 0;
+        background: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: none;
     }
 
+    /* sidebar links: a bar on the left instead of lines between rows */
     .nav-list a {
-        padding-block: 0.5rem;
+        padding: 0.5rem 0 0.5rem 1rem;
+        border-bottom: none;
+        border-left: 3px solid var(--rule);
+    }
+
+    .nav-list a:hover {
+        border-left-color: var(--ink-muted);
+    }
+
+    .nav-list a[aria-current="page"] {
+        border-left-color: var(--ink);
+    }
+
+    /* An invisible bold copy of each label. It reserves the bold width, so the
+       sidebar is the same size no matter which page is current. */
+    .nav-list a::after {
+        content: attr(data-label);
+        display: block;
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        font-weight: 600;
     }
 
     /* line the first section up with the site name */
