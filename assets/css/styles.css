@@ -176,7 +176,7 @@ a:hover {
 }
 
 .nav-list a[aria-current="page"] {
-    color: var(--ink);
+    color: var(--link);
 }
 
 /* MENU BUTTON (small screens) */
@@ -363,19 +363,7 @@ a:hover {
     }
 
     .nav-list a[aria-current="page"] {
-        border-left-color: var(--ink);
-        font-weight: 600;
-    }
-
-    /* An invisible bold copy of each label. It reserves the bold width, so the
-       sidebar is the same size no matter which page is current. */
-    .nav-list a::after {
-        content: attr(data-label);
-        display: block;
-        height: 0;
-        overflow: hidden;
-        visibility: hidden;
-        font-weight: 600;
+        border-left-color: var(--link);
     }
 
     /* line the first section up with the site name */
