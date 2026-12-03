@@ -1,20 +1,20 @@
-<nav class="site-nav" aria-label="Main">
+<nav class="site-nav" id="site-nav" aria-label="Main">
         <ul class="nav-list">
-                <li><a href="{{ '/' | relative_url }}"
+                <li><a href="{{ '/' | relative_url }}" data-label="Home"
                                 aria-current="{% if page.url == '/' %}page{% else %}false{% endif %}">Home</a></li>
-                <li><a href="{{ '/project-focus.html' | relative_url }}"
+                <li><a href="{{ '/project-focus.html' | relative_url }}" data-label="Project Focus"
                                 aria-current="{% if page.url == '/project-focus.html' %}page{% else %}false{% endif %}">Project
                                 Focus</a></li>
-                <li><a href="{{ '/contextual-inquiry.html' | relative_url }}"
+                <li><a href="{{ '/contextual-inquiry.html' | relative_url }}" data-label="Contextual Inquiry"
                                 aria-current="{% if page.url == '/contextual-inquiry.html' %}page{% else %}false{% endif %}">Contextual
                                 Inquiry</a></li>
-                <li><a href="{{ '/data-modeling.html' | relative_url }}"
+                <li><a href="{{ '/data-modeling.html' | relative_url }}" data-label="Data Modeling"
                                 aria-current="{% if page.url == '/data-modeling.html' %}page{% else %}false{% endif %}">Data
                                 Modeling</a></li>
-                <li><a href="{{ '/requirements.html' | relative_url }}"
+                <li><a href="{{ '/requirements.html' | relative_url }}" data-label="Requirements"
                                 aria-current="{% if page.url == '/requirements.html' %}page{% else %}false{% endif %}">Requirements</a>
                 </li>
-                <li><a href="{{ '/lofi-prototype.html' | relative_url }}"
+                <li><a href="{{ '/lofi-prototype.html' | relative_url }}" data-label="Lofi Prototype"
                                 aria-current="{% if page.url == '/lofi-prototype.html' %}page{% else %}false{% endif %}">Lofi
                                 Prototype</a></li>
         </ul>

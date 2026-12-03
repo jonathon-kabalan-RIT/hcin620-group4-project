@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
     {% include title.html %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +20,8 @@
     <div class="site-layout">
         <header class="site-header">
             {% include page-heading.html %}
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span
+                    class="nav-toggle-label">Menu</span></button>
             {% include nav.html %}
         </header>
 
@@ -26,6 +29,8 @@
             {{ content }}
         </main>
     </div>
+
+    <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
 </body>
 
 </html>

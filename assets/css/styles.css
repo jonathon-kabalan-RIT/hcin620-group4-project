@@ -51,10 +51,14 @@ body {
 
 .site-header {
     width: 100%;
-    /* flexbox */
+    /* flexbox: site name and Menu button on one row, nav list below */
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
 }
 
 .site-main {
@@ -127,33 +131,118 @@ a:hover {
 
 /* NAV STYLES */
 
+.page-title {
+    font-size: 1.25rem;
+}
+
+.site-nav {
+    flex-basis: 100%;
+}
+
 .nav-list {
     list-style: none;
     /* flexbox */
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--rule);
+    flex-direction: column;
 }
 
 .nav-list a {
     display: block;
-    padding: 0.25rem 0;
+    padding: 0.75rem 0 0.75rem 1rem;
+    border-left: 3px solid var(--rule);
     color: var(--ink-muted);
     text-decoration: none;
 }
 
 .nav-list a:hover {
     color: var(--ink);
-    text-decoration: underline;
+    border-left-color: var(--ink-muted);
 }
 
 .nav-list a[aria-current="page"] {
     color: var(--ink);
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+    border-left-color: var(--ink);
+}
+
+/* An invisible bold copy of each label. It reserves the bold width, so the
+   nav is the same size no matter which page is current. */
+.nav-list a::after {
+    content: attr(data-label);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+}
+
+/* MENU BUTTON (small screens) */
+
+.nav-toggle {
+    /* hidden unless JavaScript is running, see .js rules below */
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    /* left and right differ on purpose: it makes the space we SEE look equal
+       (the letter M has a little space built in, the arrow sticks out a little) */
+    padding-block: 0.5rem;
+    padding-inline: 1.375rem 1.5625rem;
+    border: 1px solid var(--ink-muted);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.nav-toggle:hover {
+    background: var(--rule);
+}
+
+/* Capital letters have no descenders, so text looks a touch too high inside a
+   button. Nudge it down a hair, or, where the browser supports it, trim the
+   text box to the letter height so it centers exactly. */
+.nav-toggle-label {
+    position: relative;
+    top: 0.1rem;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+    .nav-toggle-label {
+        text-box: trim-both cap alphabetic;
+        top: 0;
+    }
+}
+
+/* little arrow: points down when closed, up when open */
+.nav-toggle::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"]::after {
+    transform: translateY(0.15rem) rotate(-135deg);
+}
+
+/* With JavaScript: show the button, and hide the list until it is opened.
+   Without JavaScript the list simply stays visible. */
+.js .nav-toggle {
+    display: inline-flex;
+}
+
+.js .site-nav {
+    display: none;
+}
+
+.js .site-header.is-open .site-nav {
+    display: block;
 }
 
 /* WIDE SCREENS: sidebar on the left, content on the right */
@@ -186,7 +275,12 @@ a:hover {
         grid-row: 1;
         position: sticky;
         top: 2rem;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
         gap: 3rem;
+        padding-bottom: 0;
+        border-bottom: none;
     }
 
     .site-main {
@@ -194,30 +288,22 @@ a:hover {
         grid-row: 1;
     }
 
-    .page-title {
-        font-size: 1.25rem;
+    /* the sidebar is always open, so no Menu button */
+    .nav-toggle,
+    .js .nav-toggle {
+        display: none;
     }
 
-    .nav-list {
-        flex-direction: column;
-        gap: 0;
-        padding-bottom: 0;
-        border-bottom: none;
+    .site-nav {
+        flex-basis: auto;
+    }
+
+    .js .site-nav {
+        display: block;
     }
 
     .nav-list a {
-        padding: 0.5rem 0 0.5rem 1rem;
-        border-left: 3px solid var(--rule);
-    }
-
-    .nav-list a:hover {
-        text-decoration: none;
-        border-left-color: var(--ink-muted);
-    }
-
-    .nav-list a[aria-current="page"] {
-        text-decoration: none;
-        border-left-color: var(--ink);
+        padding-block: 0.5rem;
     }
 
     /* line the first section up with the site name */
@@ -227,10 +313,6 @@ a:hover {
 }
 
 /* HOMEPAGE CLASS STYLES */
-
-.page-title {
-    width: 100%;
-}
 
 .focus-content {
     padding-top: 2rem;
