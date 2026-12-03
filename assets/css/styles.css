@@ -163,15 +163,31 @@ a:hover {
         grid-template-columns: 14rem minmax(0, 41rem);
         column-gap: 3rem;
         align-items: start;
+        /* needed so the divider line can be positioned inside it */
+        position: relative;
+        min-height: 100vh;
+    }
+
+    /* vertical divider, runs the full height of the page */
+    .site-layout::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        /* layout padding + sidebar width + half the column gap */
+        left: calc(2rem + 14rem + 1.5rem);
+        width: 1px;
+        background: var(--rule);
     }
 
     .site-header {
         position: sticky;
         top: 2rem;
+        gap: 3rem;
     }
 
     .page-title {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
     }
 
     .nav-list {
