@@ -50,6 +50,29 @@ body {
     gap: 1rem;
 }
 
+.site-header,
+.site-main {
+    width: 100%;
+    /* flexbox */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    padding: 0.5rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
 /* TEXT STYLES */
 
 h1,

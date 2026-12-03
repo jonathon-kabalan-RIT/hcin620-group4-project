@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -14,10 +14,17 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <div class="page-content-container">
-        {% include page-heading.html %}
-        {% include nav.html %}
-        {{ content }}
+        <header class="site-header">
+            {% include page-heading.html %}
+            {% include nav.html %}
+        </header>
+
+        <main id="main" class="site-main">
+            {{ content }}
+        </main>
     </div>
 
     <script src="{{ '/assets/js/nav.js' | relative_url }}"></script>
