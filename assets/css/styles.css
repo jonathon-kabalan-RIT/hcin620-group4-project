@@ -6,6 +6,8 @@
     --link: #3200e0;
     --rule: #dcd8cd;
     --surface: #ffffff;
+    --accent: #ffb71e;
+    /* saffron, used for heading highlights */
 
     /* fonts */
     --font-heading: 'Libre Baskerville', Georgia, serif;
@@ -150,6 +152,15 @@ a:hover {
     line-height: 1.25;
     letter-spacing: -0.02em;
     color: var(--ink);
+}
+
+/* the saffron highlight sits behind the words only, and follows them if the
+   title wraps onto a second line */
+.current-page span {
+    padding-inline: 2px;
+    background: var(--accent);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .site-nav {
