@@ -1,3 +1,23 @@
+:root {
+    /* colors */
+    --paper: #f7f5f0;
+    --ink: #201f1f;
+    --ink-muted: #5c5a55;
+    --link: #3200e0;
+    --rule: #dcd8cd;
+
+    /* fonts */
+    --font-heading: 'Libre Baskerville', Georgia, serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+
+    /* spacing */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2.5rem;
+    --space-5: 4rem;
+}
+
 /* GLOBAL STYLES */
 
 * {
