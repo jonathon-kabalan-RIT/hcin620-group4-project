@@ -44,10 +44,10 @@ body {
     width: 100%;
     max-width: 62rem;
     padding: 2rem;
-    /* flexbox */
+    /* flexbox. This gap is the space under the divider (header -> content) */
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
 }
 
 .site-header {
@@ -60,7 +60,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-bottom: 1rem;
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--rule);
 }
 
@@ -143,6 +143,8 @@ a:hover {
    already shows it on wide screens. */
 .current-page {
     flex-basis: 100%;
+    /* extra room above, so the title belongs to the page, not the site name */
+    margin-top: 1rem;
     font-family: var(--font-heading);
     font-size: 1.5rem;
     line-height: 1.25;
@@ -184,8 +186,9 @@ a:hover {
 .nav-toggle {
     /* hidden unless JavaScript is running, see .js rules below */
     display: none;
-    align-items: center;
-    justify-content: center;
+    /* both labels sit in the same spot, so the button is as wide as the longer one */
+    grid-template-areas: "label";
+    place-items: center;
     min-height: 2.75rem;
     padding: 0.5rem 1.5rem;
     border: 1px solid var(--ink-muted);
@@ -206,7 +209,18 @@ a:hover {
    so it stands out against the dimmed page). No hover state. */
 .nav-toggle[aria-expanded="true"] {
     background: var(--paper);
-    border-color: var(--ink);
+    border-color: transparent;
+}
+
+.nav-toggle-label {
+    grid-area: label;
+}
+
+/* show "Menu" when closed and "Close" when open; the hidden one still takes
+   up space, which keeps the button the same width */
+.nav-toggle[aria-expanded="true"] .label-menu,
+.nav-toggle[aria-expanded="false"] .label-close {
+    visibility: hidden;
 }
 
 /* Capital letters have no descenders, so text looks a touch too high inside a
@@ -228,7 +242,7 @@ a:hover {
    that floats over the page (so opening it never pushes the page around).
    Without JavaScript the list simply stays visible as normal rows. */
 .js .nav-toggle {
-    display: inline-flex;
+    display: inline-grid;
 }
 
 .js .site-nav {
@@ -366,13 +380,14 @@ a:hover {
         border-left-color: var(--link);
     }
 
-    /* line the first section up with the site name */
-    .site-main>.focus-content:first-child {
-        padding-top: 0;
-    }
 }
 
 /* HOMEPAGE CLASS STYLES */
+
+/* the first section starts right at the top of the content area */
+.site-main>.focus-content:first-child {
+    padding-top: 0;
+}
 
 .focus-content {
     padding-top: 2rem;
