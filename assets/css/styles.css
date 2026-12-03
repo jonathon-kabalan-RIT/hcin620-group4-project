@@ -46,10 +46,11 @@ body {
     width: 100%;
     max-width: 62rem;
     padding: 2rem;
-    /* flexbox. This gap is the space under the divider (header -> content) */
+    /* flexbox. Same 1rem gap that .site-main puts between sections, so the
+       space under the divider matches the space between any two sections */
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
 .site-header {
@@ -62,7 +63,8 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-bottom: 1.5rem;
+    /* same as the space under a content section (.focus-content) */
+    padding-bottom: 3rem;
     border-bottom: 1px solid var(--rule);
 }
 
@@ -354,6 +356,11 @@ a:hover {
         grid-row: 1;
     }
 
+    /* line the first section up with the site name */
+    .site-main>.focus-content:first-child {
+        padding-top: 0;
+    }
+
     /* the sidebar is always open: no Menu button, no page name above it */
     .nav-toggle,
     .js .nav-toggle,
@@ -395,10 +402,6 @@ a:hover {
 
 /* HOMEPAGE CLASS STYLES */
 
-/* the first section starts right at the top of the content area */
-.site-main>.focus-content:first-child {
-    padding-top: 0;
-}
 
 .focus-content {
     padding-top: 2rem;
