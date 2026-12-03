@@ -160,8 +160,8 @@ a:hover {
 
 @media (min-width: 56rem) {
     .site-layout {
-        /* space on EACH side of the divider line */
-        --divider-space: 2rem;
+        --divider-space: 3rem;
+        max-width: 80rem;
         display: grid;
         grid-template-columns: max-content 1px minmax(0, 41rem);
         column-gap: var(--divider-space);
