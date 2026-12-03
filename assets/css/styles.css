@@ -174,11 +174,10 @@ a:hover {
     width: 100%;
 }
 
-.card {
-    padding: 2rem;
-    border: 1px solid var(--rule);
-    background: #fbfbfb;
-    border-radius: 1rem;
+.focus-content {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--rule);
     width: 100%;
     /* flexbox */
     display: flex;
@@ -190,17 +189,4 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: .5rem;
-}
-
-/* FOCUS PAGE CLASS STYLES */
-
-.focus-content {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid var(--rule);
-    width: 100%;
-    /* flexbox */
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
 }
