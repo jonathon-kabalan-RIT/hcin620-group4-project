@@ -1,19 +1,16 @@
-<nav class="navbar">
-        <ul class="navbar-links">
-                <li><a href="{{ '/' | relative_url }}" class="{% if page.url == '/' %}active{% endif %}">Home</a></li>
-                <li><a href="{{ '/project-focus.html' | relative_url }}"
-                                class="{% if page.url == '/project-focus.html' %}active{% endif %}">Project Focus</a>
+<nav class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+                <li><a href="{{ '/' | relative_url }}" {% if page.url=='/' %} aria-current="page" {% endif %}>Home</a>
                 </li>
-                <li><a href="{{ '/contextual-inquiry.html' | relative_url }}"
-                                class="{% if page.url == '/contextual-inquiry.html' %}active{% endif %}">Contextual
-                                Inquiry</a></li>
-                <li><a href="{{ '/data-modeling.html' | relative_url }}"
-                                class="{% if page.url == '/data-modeling.html' %}active{% endif %}">Data Modeling</a>
-                </li>
-                <li><a href="{{ '/requirements.html' | relative_url }}"
-                                class="{% if page.url == '/requirements.html' %}active{% endif %}">Requirements</a></li>
-                <li><a href="{{ '/lofi-prototype.html' | relative_url }}"
-                                class="{% if page.url == '/lofi-prototype.html' %}active{% endif %}">Lofi Prototype</a>
-                </li>
+                <li><a href="{{ '/project-focus.html' | relative_url }}" {% if page.url=='/project-focus.html' %}
+                                aria-current="page" {% endif %}>Project Focus</a></li>
+                <li><a href="{{ '/contextual-inquiry.html' | relative_url }}" {% if page.url=='/contextual-inquiry.html'
+                                %} aria-current="page" {% endif %}>Contextual Inquiry</a></li>
+                <li><a href="{{ '/data-modeling.html' | relative_url }}" {% if page.url=='/data-modeling.html' %}
+                                aria-current="page" {% endif %}>Data Modeling</a></li>
+                <li><a href="{{ '/requirements.html' | relative_url }}" {% if page.url=='/requirements.html' %}
+                                aria-current="page" {% endif %}>Requirements</a></li>
+                <li><a href="{{ '/lofi-prototype.html' | relative_url }}" {% if page.url=='/lofi-prototype.html' %}
+                                aria-current="page" {% endif %}>Lofi Prototype</a></li>
         </ul>
 </nav>
