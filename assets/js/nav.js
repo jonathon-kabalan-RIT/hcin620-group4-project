@@ -20,9 +20,11 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-// Clicking anywhere outside the header closes the menu
+// Clicking anywhere except the button and the menu itself (the dimmed page,
+// for example) closes the menu
+const menu = document.querySelector('.site-nav');
 document.addEventListener('click', (event) => {
-    if (!header.contains(event.target)) {
+    if (!toggle.contains(event.target) && !menu.contains(event.target)) {
         setMenu(false);
     }
 });

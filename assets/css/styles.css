@@ -5,6 +5,7 @@
     --ink-muted: #5c5a55;
     --link: #3200e0;
     --rule: #dcd8cd;
+    --surface: #ffffff;
 
     /* fonts */
     --font-heading: 'Libre Baskerville', Georgia, serif;
@@ -93,6 +94,7 @@ h3 {
     font-family: var(--font-heading);
     line-height: 1.25;
     font-weight: 400;
+    letter-spacing: -0.02em;
 }
 
 h1 {
@@ -144,6 +146,7 @@ a:hover {
     font-family: var(--font-heading);
     font-size: 1.5rem;
     line-height: 1.25;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
@@ -174,7 +177,6 @@ a:hover {
 
 .nav-list a[aria-current="page"] {
     color: var(--ink);
-    font-weight: 600;
 }
 
 /* MENU BUTTON (small screens) */
@@ -194,18 +196,17 @@ a:hover {
     font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    /* sits above the dimmed page (see .site-header::before) */
+    position: relative;
+    z-index: 30;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.nav-toggle:hover {
-    background: var(--rule);
-}
-
-/* open: the button fills in */
+/* Two states only: closed (outline) and open (filled with the page color,
+   so it stands out against the dimmed page). No hover state. */
 .nav-toggle[aria-expanded="true"] {
-    background: var(--ink);
+    background: var(--paper);
     border-color: var(--ink);
-    color: var(--paper);
 }
 
 /* Capital letters have no descenders, so text looks a touch too high inside a
@@ -232,15 +233,14 @@ a:hover {
 
 .js .site-nav {
     position: absolute;
-    top: calc(100% + 0.5rem);
+    /* right under the Menu button: button height (2.75rem) + a small gap */
+    top: 3.25rem;
     left: 0;
     right: 0;
     z-index: 20;
     padding: 0.25rem 1.25rem;
-    background: var(--paper);
-    border: 1px solid var(--rule);
+    background: var(--surface);
     border-radius: 1rem;
-    box-shadow: 0 0.5rem 1.5rem rgba(32, 31, 31, 0.12);
     /* closed: invisible, slid up a little, and not focusable */
     opacity: 0;
     visibility: hidden;
@@ -256,10 +256,31 @@ a:hover {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
 }
 
+/* The scrim: dims the whole page behind the open menu. It belongs to the
+   header, but is fixed to cover the whole screen. Clicking it closes the menu. */
+.js .site-header::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(32, 31, 31, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.js .site-header.is-open::before {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease, visibility 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     .js .site-nav,
     .js .site-header.is-open .site-nav,
+    .js .site-header::before,
+    .js .site-header.is-open::before,
     .nav-toggle {
         transition: none;
     }
@@ -311,7 +332,8 @@ a:hover {
     /* the sidebar is always open: no Menu button, no page name above it */
     .nav-toggle,
     .js .nav-toggle,
-    .current-page {
+    .current-page,
+    .js .site-header::before {
         display: none;
     }
 
@@ -322,9 +344,7 @@ a:hover {
         flex-basis: auto;
         padding: 0;
         background: none;
-        border: none;
         border-radius: 0;
-        box-shadow: none;
         opacity: 1;
         visibility: visible;
         transform: none;
@@ -344,6 +364,7 @@ a:hover {
 
     .nav-list a[aria-current="page"] {
         border-left-color: var(--ink);
+        font-weight: 600;
     }
 
     /* An invisible bold copy of each label. It reserves the bold width, so the
