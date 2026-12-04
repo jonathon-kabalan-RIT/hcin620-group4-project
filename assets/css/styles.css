@@ -128,6 +128,12 @@ a:hover {
     text-decoration-thickness: 2px;
 }
 
+/* long links with no spaces (like the DOIs in References) may break onto the
+   next line instead of running off the edge of small screens */
+.card-content a {
+    overflow-wrap: anywhere;
+}
+
 :focus-visible {
     outline: 3px solid var(--link);
     outline-offset: 3px;
