@@ -23,11 +23,11 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span
                     class="nav-toggle-label label-menu">Menu</span><span
                     class="nav-toggle-label label-close">Close</span></button>
-            <p class="current-page"><span>{{ page.title }}</span></p>
             {% include nav.html %}
         </header>
 
         <main id="main" class="site-main">
+            <p class="current-page"><span>{{ page.title }}</span></p>
             {{ content }}
         </main>
     </div>

@@ -63,9 +63,6 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    /* same as the space under a content section (.focus-content) */
-    padding-bottom: 3rem;
-    border-bottom: 1px solid var(--rule);
 }
 
 .site-main {
@@ -143,12 +140,16 @@ a:hover {
     font-size: 1.25rem;
 }
 
-/* Name of the page you are on. Small screens only, because the sidebar
-   already shows it on wide screens. */
+/* Name of the page you are on. It is the first thing inside <main>, at every
+   screen size. The line under it is the divider between the header and the
+   content, with the same space under it as a content section has. */
 .current-page {
-    flex-basis: 100%;
     /* extra room above, so the title belongs to the page, not the site name */
     margin-top: 1rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--rule);
+    /* undo the 65ch limit on paragraphs, so the line runs the full width */
+    max-width: none;
     font-family: var(--font-heading);
     font-size: 1.5rem;
     line-height: 1.25;
@@ -356,15 +357,15 @@ a:hover {
         grid-row: 1;
     }
 
-    /* line the first section up with the site name */
-    .site-main>.focus-content:first-child {
-        padding-top: 0;
+    /* the page name: a bit larger, and lined up with the site name */
+    .current-page {
+        margin-top: 0;
+        font-size: 2rem;
     }
 
-    /* the sidebar is always open: no Menu button, no page name above it */
+    /* the sidebar is always open: no Menu button, no dimmed page */
     .nav-toggle,
     .js .nav-toggle,
-    .current-page,
     .js .site-header::before {
         display: none;
     }
