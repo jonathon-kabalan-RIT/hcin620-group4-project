@@ -511,3 +511,56 @@ a:hover {
     position: absolute;
     left: 0;
 }
+
+/* PREVIOUS / NEXT LINKS (bottom of each page)
+   Two columns: "Previous" on the left, "Next" on the right. Same space above
+   as between two content sections. */
+.pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: 2rem;
+}
+
+.pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+}
+
+/* "Next" always sits in the right column, even on the first page */
+.pager-next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* small "Previous" / "Next" label, with an arrow that screen readers skip */
+.pager-label {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+}
+
+.pager-prev .pager-label::before {
+    content: "← ";
+    content: "← " / "";
+}
+
+.pager-next .pager-label::after {
+    content: " →";
+    content: " →" / "";
+}
+
+/* the page name, in the heading font */
+.pager-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.pager-link:hover .pager-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
