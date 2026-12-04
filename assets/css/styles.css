@@ -477,12 +477,6 @@ a:hover {
     border: none;
 }
 
-/* the "Open in Figma / Google Drive" link under an embed */
-.embed-link {
-    align-self: flex-start;
-    font-size: 0.875rem;
-}
-
 /* LISTS
    role="list" in the HTML keeps Safari/VoiceOver announcing these as lists,
    which it stops doing when the bullets are removed. */
