@@ -45,8 +45,7 @@ body {
     width: 100%;
     max-width: 62rem;
     padding: 2rem;
-    /* flexbox. Same 1rem gap that .site-main puts between sections, so the
-       space under the divider matches the space between any two sections */
+    /* flexbox */
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -54,9 +53,7 @@ body {
 
 .site-header {
     position: relative;
-    /* the dropdown menu is positioned against this */
     width: 100%;
-    /* flexbox: site name and Menu button on one row, nav list below */
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -101,7 +98,6 @@ h1 {
     font-size: 2.25rem;
 }
 
-/* section headings. A bit larger on wide screens, see the media query below */
 h2 {
     font-size: 1.375rem;
 }
@@ -129,8 +125,6 @@ a:hover {
     text-decoration-thickness: 2px;
 }
 
-/* long links with no spaces (like the DOIs in References) may break onto the
-   next line instead of running off the edge of small screens */
 .card-content a {
     overflow-wrap: anywhere;
 }
@@ -142,8 +136,6 @@ a:hover {
 
 /* NAV STYLES */
 
-/* Site name. Plain text, not a heading: it is the same on every page, so the
-   page's real heading (h1) is the page name below. Styled like a heading. */
 .page-title {
     max-width: none;
     font-family: var(--font-heading);
@@ -153,19 +145,13 @@ a:hover {
     color: var(--ink);
 }
 
-/* Name of the page you are on: the page's h1 (font comes from the heading
-   styles above). It is the first thing inside <main>, at every screen size. The line under it is the divider between the header and the
-   content, with the same space under it as a content section has. */
 .current-page {
-    /* extra room above, so the title belongs to the page, not the site name */
     margin-top: 1rem;
     padding-bottom: 3rem;
     border-bottom: 1px solid var(--rule);
     font-size: 1.75rem;
 }
 
-/* the saffron highlight sits behind the words only, and follows them if the
-   title wraps onto a second line */
 .current-page span {
     padding-inline: 2px;
     background: var(--accent);
@@ -181,7 +167,6 @@ a:hover {
     list-style: none;
 }
 
-/* Small screens: plain rows with a line between them */
 .nav-list a {
     display: block;
     padding: 0.875rem 0;
@@ -202,12 +187,45 @@ a:hover {
     color: var(--link);
 }
 
-/* MENU BUTTON (small screens) */
+.nav-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.75rem;
+}
+
+.nav-footer p {
+    color: var(--ink-muted);
+}
+
+.repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    align-self: flex-start;
+    color: var(--ink-muted);
+    text-decoration: none;
+}
+
+.repo-link:hover {
+    color: var(--ink);
+}
+
+.repo-link::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url("https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-16.svg") center / contain no-repeat;
+    mask: url("https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-16.svg") center / contain no-repeat;
+}
+
+/* MENU BUTTON */
 
 .nav-toggle {
-    /* hidden unless JavaScript is running, see .js rules below */
     display: none;
-    /* both labels sit in the same spot, so the button is as wide as the longer one */
     grid-template-areas: "label";
     place-items: center;
     min-height: 2.75rem;
@@ -220,14 +238,11 @@ a:hover {
     font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
-    /* sits above the dimmed page (see .site-header::before) */
     position: relative;
     z-index: 30;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Two states only: closed (outline) and open (filled with the page color,
-   so it stands out against the dimmed page). No hover state. */
 .nav-toggle[aria-expanded="true"] {
     background: var(--paper);
     border-color: transparent;
@@ -237,16 +252,11 @@ a:hover {
     grid-area: label;
 }
 
-/* show "Menu" when closed and "Close" when open; the hidden one still takes
-   up space, which keeps the button the same width */
 .nav-toggle[aria-expanded="true"] .label-menu,
 .nav-toggle[aria-expanded="false"] .label-close {
     visibility: hidden;
 }
 
-/* Capital letters have no descenders, so text looks a touch too high inside a
-   button. Nudge it down a hair, or, where the browser supports it, trim the
-   text box to the letter height so it centers exactly. */
 .nav-toggle-label {
     position: relative;
     top: 0.1rem;
@@ -259,16 +269,12 @@ a:hover {
     }
 }
 
-/* With JavaScript: show the button, and turn the list into a dropdown panel
-   that floats over the page (so opening it never pushes the page around).
-   Without JavaScript the list simply stays visible as normal rows. */
 .js .nav-toggle {
     display: inline-grid;
 }
 
 .js .site-nav {
     position: absolute;
-    /* right under the Menu button: button height (2.75rem) + a small gap */
     top: 3.25rem;
     left: 0;
     right: 0;
@@ -276,11 +282,9 @@ a:hover {
     padding: 0.25rem 1.25rem;
     background: var(--surface);
     border-radius: 1rem;
-    /* closed: invisible, slid up a little, and not focusable */
     opacity: 0;
     visibility: hidden;
     transform: translateY(-0.5rem);
-    /* visibility waits until the fade finishes before hiding */
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
@@ -291,8 +295,6 @@ a:hover {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
 }
 
-/* The scrim: dims the whole page behind the open menu. It belongs to the
-   header, but is fixed to cover the whole screen. Clicking it closes the menu. */
 .js .site-header::before {
     content: "";
     position: fixed;
@@ -321,7 +323,7 @@ a:hover {
     }
 }
 
-/* WIDE SCREENS: sidebar on the left, content on the right */
+/* WIDE SCREENS */
 
 @media (min-width: 56rem) {
     .site-layout {
@@ -335,13 +337,11 @@ a:hover {
         min-height: 100vh;
     }
 
-    /* the divider: its own 1px column between the sidebar and the content */
     .site-layout::before {
         content: "";
         grid-column: 2;
         grid-row: 1;
         align-self: stretch;
-        /* cancels the layout's top/bottom padding so the line reaches both edges */
         margin-block: -2rem;
         background: var(--rule);
     }
@@ -351,6 +351,7 @@ a:hover {
         grid-row: 1;
         position: sticky;
         top: 2rem;
+        min-height: calc(100vh - 4rem);
         flex-direction: column;
         flex-wrap: nowrap;
         align-items: stretch;
@@ -364,29 +365,24 @@ a:hover {
         grid-row: 1;
     }
 
-    /* the page name: a bit larger, and lined up with the site name */
     .current-page {
         margin-top: 0;
         font-size: 2rem;
     }
 
-    /* section headings */
     h2 {
         font-size: 1.5rem;
     }
 
-    /* the sidebar is always open: no Menu button, no dimmed page */
     .nav-toggle,
     .js .nav-toggle,
     .js .site-header::before {
         display: none;
     }
 
-    /* undo the dropdown panel: the nav is just part of the sidebar */
     .site-nav,
     .js .site-nav {
         position: static;
-        flex-basis: auto;
         padding: 0;
         background: none;
         border-radius: 0;
@@ -394,9 +390,11 @@ a:hover {
         visibility: visible;
         transform: none;
         transition: none;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
     }
 
-    /* sidebar links: a bar on the left instead of lines between rows */
     .nav-list a {
         padding: 0.5rem 0 0.5rem 1rem;
         border-bottom: none;
@@ -411,10 +409,15 @@ a:hover {
         border-left-color: var(--link);
     }
 
+    .nav-footer {
+        margin-top: auto;
+        padding: 3rem 0 0 calc(1rem + 3px);
+        border-top: none;
+    }
+
 }
 
 /* HOMEPAGE CLASS STYLES */
-
 
 .focus-content {
     padding-top: 2rem;
@@ -427,23 +430,19 @@ a:hover {
     gap: 1.5rem;
 }
 
-/* paragraphs inside a section: 1rem apart, about one blank line */
 .card-content {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-/* a short label and the text that belongs to it, kept close together */
 .card-group {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-/* EMBEDS (Figma, Google Drive, YouTube)
-   Instead of a fixed height, each embed keeps a fixed shape (aspect-ratio)
-   and scales with the width of the screen. */
+/* EMBEDS */
 .embed {
     display: block;
     width: 100%;
@@ -452,8 +451,6 @@ a:hover {
     background: var(--surface);
 }
 
-/* Figma and FigJam: square on phones, so there is room to pan and zoom;
-   wider on big screens (see the media query) */
 .embed-board {
     aspect-ratio: 1 / 1;
 }
@@ -464,24 +461,18 @@ a:hover {
     }
 }
 
-/* Google Drive PDFs: a portrait page shape, but never taller than most of
-   the screen, so the page can still be scrolled past it */
 .embed-doc {
     aspect-ratio: 3 / 4;
     max-height: 80vh;
 }
 
-/* YouTube: the shape of the video itself, so there are no black bars */
 .embed-video {
     aspect-ratio: 16 / 9;
     border: none;
 }
 
-/* LISTS
-   role="list" in the HTML keeps Safari/VoiceOver announcing these as lists,
-   which it stops doing when the bullets are removed. */
+/* LISTS */
 
-/* no bullets: short items such as the team list */
 .plain-list,
 .arrow-list {
     list-style: none;
@@ -498,8 +489,6 @@ a:hover {
     gap: 0.25rem;
 }
 
-/* arrow bullets. The arrow hangs to the left so a wrapped line lines up with
-   the text, not the arrow. The "/ ''" part tells screen readers to skip it. */
 .arrow-list li {
     position: relative;
     padding-left: 1.5em;
@@ -512,9 +501,7 @@ a:hover {
     left: 0;
 }
 
-/* PREVIOUS / NEXT LINKS (bottom of each page)
-   Two columns: "Previous" on the left, "Next" on the right. Same space above
-   as between two content sections. */
+/* PREVIOUS / NEXT LINKS */
 .pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -529,14 +516,12 @@ a:hover {
     text-decoration: none;
 }
 
-/* "Next" always sits in the right column, even on the first page */
 .pager-next {
     grid-column: 2;
     align-items: flex-end;
     text-align: right;
 }
 
-/* small "Previous" / "Next" label, with an arrow that screen readers skip */
 .pager-label {
     font-size: 0.875rem;
     color: var(--ink-muted);
@@ -552,7 +537,6 @@ a:hover {
     content: " →" / "";
 }
 
-/* the page name, in the heading font */
 .pager-title {
     font-family: var(--font-heading);
     font-size: 1.25rem;
