@@ -414,8 +414,51 @@ a:hover {
     gap: 1.5rem;
 }
 
+/* paragraphs inside a section: 1rem apart, about one blank line */
 .card-content {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: 1rem;
+}
+
+/* a short label and the text that belongs to it, kept close together */
+.card-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* LISTS
+   role="list" in the HTML keeps Safari/VoiceOver announcing these as lists,
+   which it stops doing when the bullets are removed. */
+
+/* no bullets: short items such as the team list */
+.plain-list,
+.arrow-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink-muted);
+}
+
+.plain-list {
+    gap: 0.5rem;
+}
+
+.arrow-list {
+    gap: 0.25rem;
+}
+
+/* arrow bullets. The arrow hangs to the left so a wrapped line lines up with
+   the text, not the arrow. The "/ ''" part tells screen readers to skip it. */
+.arrow-list li {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.arrow-list li::before {
+    content: "→";
+    content: "→" / "";
+    position: absolute;
+    left: 0;
 }
