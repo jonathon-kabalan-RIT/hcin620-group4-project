@@ -101,8 +101,9 @@ h1 {
     font-size: 2.25rem;
 }
 
+/* section headings. A bit larger on wide screens, see the media query below */
 h2 {
-    font-size: 1.75rem;
+    font-size: 1.375rem;
 }
 
 h3 {
@@ -141,25 +142,26 @@ a:hover {
 
 /* NAV STYLES */
 
+/* Site name. Plain text, not a heading: it is the same on every page, so the
+   page's real heading (h1) is the page name below. Styled like a heading. */
 .page-title {
+    max-width: none;
+    font-family: var(--font-heading);
     font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
-/* Name of the page you are on. It is the first thing inside <main>, at every
-   screen size. The line under it is the divider between the header and the
+/* Name of the page you are on: the page's h1 (font comes from the heading
+   styles above). It is the first thing inside <main>, at every screen size. The line under it is the divider between the header and the
    content, with the same space under it as a content section has. */
 .current-page {
     /* extra room above, so the title belongs to the page, not the site name */
     margin-top: 1rem;
     padding-bottom: 3rem;
     border-bottom: 1px solid var(--rule);
-    /* undo the 65ch limit on paragraphs, so the line runs the full width */
-    max-width: none;
-    font-family: var(--font-heading);
     font-size: 1.75rem;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    color: var(--ink);
 }
 
 /* the saffron highlight sits behind the words only, and follows them if the
@@ -368,6 +370,11 @@ a:hover {
         font-size: 2rem;
     }
 
+    /* section headings */
+    h2 {
+        font-size: 1.5rem;
+    }
+
     /* the sidebar is always open: no Menu button, no dimmed page */
     .nav-toggle,
     .js .nav-toggle,
@@ -432,6 +439,48 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+}
+
+/* EMBEDS (Figma, Google Drive, YouTube)
+   Instead of a fixed height, each embed keeps a fixed shape (aspect-ratio)
+   and scales with the width of the screen. */
+.embed {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+}
+
+/* Figma and FigJam: square on phones, so there is room to pan and zoom;
+   wider on big screens (see the media query) */
+.embed-board {
+    aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 56rem) {
+    .embed-board {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Google Drive PDFs: a portrait page shape, but never taller than most of
+   the screen, so the page can still be scrolled past it */
+.embed-doc {
+    aspect-ratio: 3 / 4;
+    max-height: 80vh;
+}
+
+/* YouTube: the shape of the video itself, so there are no black bars */
+.embed-video {
+    aspect-ratio: 16 / 9;
+    border: none;
+}
+
+/* the "Open in Figma / Google Drive" link under an embed */
+.embed-link {
+    align-self: flex-start;
+    font-size: 0.875rem;
 }
 
 /* LISTS
