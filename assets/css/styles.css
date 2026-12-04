@@ -7,7 +7,6 @@
     --rule: #dcd8cd;
     --surface: #ffffff;
     --accent: #ffb71e;
-    /* saffron, used for heading highlights */
 
     /* fonts */
     --font-heading: 'Libre Baskerville', Georgia, serif;
@@ -31,7 +30,7 @@
 
 body {
     font-family: var(--font-body);
-    font-size: 1.125rem;
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--ink);
     background: var(--paper);
@@ -412,7 +411,7 @@ a:hover {
     /* flexbox */
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
 }
 
 .card-content {
